@@ -49,13 +49,15 @@ h1 {
   font-size: 60px !important;
 }
 
-/* Make sure fullscreen/iOS mode actually fills the viewport */
 #game-container.ios-fullscreen {
   position: fixed;
   inset: 0;
-  width: 100vw !important;
+  width: 100% !important;
   height: 100dvh !important;
   margin: 0 !important;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+  box-sizing: border-box;
   z-index: 9998;
 }
 
@@ -66,6 +68,8 @@ h1 {
   border: none;
 }
 
-#game-container.ios-fullscreen .size-icon {
-  z-index: 9999;
+#game-container.ios-fullscreen #max-icon,
+#game-container.ios-fullscreen #min-icon {
+  top: calc(10px + env(safe-area-inset-top));
+  right: calc(10px + env(safe-area-inset-right));
 }
