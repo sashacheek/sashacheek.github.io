@@ -5,12 +5,22 @@ const game = document.getElementById("game-container");
 max.addEventListener("click", () => {
   if (game.requestFullscreen) {
     game.requestFullscreen();
+  } else {
+    game.classList.add("ios-fullscreen");
+    max.style.display = "none";
+    min.style.display = "inline";
+    //ios
   }
 });
 
 min.addEventListener("click", () => {
   if (document.exitFullscreen) {
     document.exitFullscreen();
+  } else {
+    // ios
+    game.classList.remove("ios-fullscreen");
+    max.style.display = "inline";
+    min.style.display = "none";
   }
 });
 
